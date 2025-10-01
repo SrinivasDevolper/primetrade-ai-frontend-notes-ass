@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Signup from "./pages/Singup";
+import Login from "./pages/Login";
+import Notes from "./pages/Notes";
+import AdminUserControl from "./pages/AdminUserControl";
+import Unauthorized from "./pages/Unauthorized";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import RoleProtectedRoute from "./routes/RoleProtectedRoute";
+import "./App.css";
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      {/* Public routes */}
+      <Route path="/register" element={<Signup />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/unauthorized" element={<Unauthorized />} />
+
+      {/* Protected routes (user + admin) */}
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Notes />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Admin-only route */}
+      <Route
+        path="/admin"
+        element={
+          <RoleProtectedRoute allowedRoles={["admin"]}>
+            <AdminUserControl />
+          </RoleProtectedRoute>
+        }
+      />
+    </Routes>
   );
-}
+};
 
 export default App;

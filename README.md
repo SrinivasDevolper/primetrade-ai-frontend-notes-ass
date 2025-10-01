@@ -68,3 +68,46 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+---
+
+### 🗂️ Frontend Repo (`notes-frontend`)
+
+- Root folder contains React app.
+- Place a **README.md** that explains **only the frontend setup**.
+
+Example:
+
+````markdown
+# 📌 Notes App Frontend
+
+## 🚀 Setup
+
+1. Clone:
+   ```bash
+   git clone https://github.com/your-username/notes-frontend.git
+   cd notes-frontend
+   ```
+````
+
+## Install dependencies
+
+npm install
+
+## Runs
+
+npm start
+
+Frontend runs on: http://localhost:3000
+
+## 🔗 Features
+
+Signup & Login pages
+
+Notes CRUD (Create, Read, Update, Delete)
+
+Role-based access (User / Admin)
+
+Admin dashboard to manage users
+
+JWT stored in cookies (1-day expiry)
